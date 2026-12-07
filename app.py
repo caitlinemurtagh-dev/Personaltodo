@@ -27,7 +27,7 @@ def headers(r):
 @app.get('/health')
 def health(): return 'ok'
 def tasks():
-    with db() as c: return [dict(x) for x in c.execute('SELECT * FROM tasks ORDER BY CASE priority WHEN 'urgent' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END, CASE WHEN due='' THEN 1 ELSE 0 END, due, id')]
+    with db() as c: return [dict(x) for x in c.execute("SELECT * FROM tasks ORDER BY CASE priority WHEN 'urgent' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END, CASE WHEN due='' THEN 1 ELSE 0 END, due, id")]
 @app.route('/api/tasks',methods=['GET','POST'])
 def api():
     if request.method=='POST':
